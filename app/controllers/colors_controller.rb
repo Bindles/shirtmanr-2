@@ -2,20 +2,39 @@ class ColorsController < ApplicationController
   before_action :set_color, only: %i[ show edit update destroy ]
 
   def pass
+    @comesfrom = "pass"
     ac = LogosController.new
-    res = LogosController.dispatch(:get, request, response)
-    res = ac.dispatch(:get, request, response)
-    #instance_var = ac.instance_variable_get(:@passed_var)
-    #ac.instance_variable_get(:@passed_var)
-    LogosController.instance_variable_get(:@passed_var)
-    puts @passed_var
-    puts @passed_two
+    # res = LogosController.dispatch(:logo_data, request, response)
+    # res = ac.dispatch(:get, request, response)
+    instance_var = ac.instance_variable_get(:@comesfrom)
+    instance_var = ac.instance_variable_get(:@passeda)
+    LogosController.dispatch(:passtologo, request, response)
 
+    instance_var = ac.instance_variable_get(:@passeda)
+    #ac.instance_variable_get(:@passed_var)
+    #LogosController.instance_variable_get(:@passed_var)
 
     # request.params[:item_id] = request.params[:id]
     # res = LogosController.dispatch(:get, request, response)
     # render json: { msg: "OK", body: JSON.parse(res[2].body) }, status: 200
   end
+
+
+  # def pass
+  #   ac = LogosController.new
+  #   res = LogosController.dispatch(:get, request, response)
+  #   res = ac.dispatch(:get, request, response)
+  #   #instance_var = ac.instance_variable_get(:@passed_var)
+  #   #ac.instance_variable_get(:@passed_var)
+  #   LogosController.instance_variable_get(:@passed_var)
+  #   puts @passed_var
+  #   puts @passed_two
+
+
+  #   # request.params[:item_id] = request.params[:id]
+  #   # res = LogosController.dispatch(:get, request, response)
+  #   # render json: { msg: "OK", body: JSON.parse(res[2].body) }, status: 200
+  # end
 
   # def logofromcolor
   #   LogosController.dispatch(:logo_data, request, response)
@@ -24,7 +43,7 @@ class ColorsController < ApplicationController
   # end
 
   def logofromcolor
-    @logo_data = fetch_logo_data
+    @logo_data = fetch_logo_dataz
     puts @logo_data.inspect
   end
   

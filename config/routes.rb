@@ -19,7 +19,9 @@ Rails.application.routes.draw do
     end
   end
 
+  get 'tester' => 'application#tester'
 
+  get 'pass' => 'colors#pass'
   get 'colors_and_logos', to: 'colors_and_logos#index'
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
